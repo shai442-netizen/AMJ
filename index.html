@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Instrument+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0D2A47;          /* brand dark, sampled from logo */
@@ -31,14 +31,14 @@
   --sky-a:#C4D6E2;
   --sky-b:#EED9A8;
   --line:rgba(13,42,71,.14);
-  --radius:18px;
+  --radius:6px;
   font-size:16px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
-  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-family:'Archivo',system-ui,sans-serif;
   background:var(--paper);
   color:var(--navy);
   line-height:1.6;
@@ -46,23 +46,22 @@ body{
 }
 body.introing{overflow:hidden}
 h1,h2,h3{
-  font-family:'Fraunces',Georgia,serif;
-  font-weight:500;
-  line-height:1.08;
-  letter-spacing:-0.01em;
+  font-family:'Archivo',system-ui,sans-serif;
+  font-stretch:82%;
+  font-weight:650;
+  line-height:1.04;
+  letter-spacing:-0.015em;
 }
 a{color:inherit}
 img,svg{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--navy-soft);margin-bottom:18px;
+  display:block;font-size:.95rem;font-weight:500;
+  color:var(--navy-soft);margin-bottom:14px;
 }
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 26px;border-radius:999px;border:1px solid var(--navy);
+  padding:14px 26px;border-radius:3px;border:1px solid var(--navy);
   font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;
   transition:transform .18s ease, background .18s ease, color .18s ease;
 }
@@ -166,8 +165,7 @@ img,svg{max-width:100%;display:block}
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,110px);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:22px}
-.hero h1 em{font-style:italic;font-weight:400;color:var(--blue)}
+.hero h1{font-size:clamp(2.4rem,5vw,3.7rem);margin-bottom:22px;max-width:16ch}
 .hero p.lede{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--navy-soft);max-width:46ch;margin-bottom:32px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
 .hero-points{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--navy-soft)}
@@ -185,7 +183,7 @@ img,svg{max-width:100%;display:block}
 }
 .window{
   position:relative;
-  border-radius:12px;
+  border-radius:3px;
   overflow:hidden;
   background:linear-gradient(to bottom,var(--sky-a) 0%,#DCE5E4 42%,var(--sky-b) 100%);
   isolation:isolate;
@@ -198,7 +196,7 @@ img,svg{max-width:100%;display:block}
   .window.hero-win{aspect-ratio:4/3.4}
   .window-frame{max-width:540px;margin:0 auto}
 }
-.window.mini{aspect-ratio:4/3.4;border-radius:10px;border:1px solid var(--line)}
+.window.mini{aspect-ratio:4/3.4;border-radius:3px;border:1px solid var(--line)}
 .scene{
   position:absolute;inset:0;transition:filter .15s linear;
   background-image:url('assets/vancouver-seawall.jpg');
@@ -282,9 +280,9 @@ img,svg{max-width:100%;display:block}
 .drag-hint{
   position:absolute;z-index:6;left:50%;transform:translateX(-50%);
   top:calc(var(--shade)*100% + 20px);
-  font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.78rem;font-weight:600;
   color:var(--navy);background:rgba(251,250,246,.92);
-  padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  padding:6px 12px;border-radius:3px;border:1px solid var(--line);
   pointer-events:none;white-space:nowrap;
   transition:opacity .4s;
 }
@@ -338,13 +336,11 @@ section{padding:clamp(64px,8vw,110px) 0}
   border-radius:var(--radius);
   padding:22px;
   display:flex;flex-direction:column;gap:14px;
-  transition:transform .2s ease, box-shadow .2s ease;
 }
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(13,42,71,.35)}
 .card h3{font-size:1.2rem}
 .card p{font-size:.92rem;color:var(--navy-soft)}
-.card .tag{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.try-note{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-deep)}
+.card .tag{font-size:.82rem;font-weight:600;color:var(--blue)}
+.try-note{font-size:.8rem;font-weight:500;color:var(--sun-deep)}
 
 /* why us */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -359,29 +355,16 @@ section{padding:clamp(64px,8vw,110px) 0}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:980px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.gallery-grid{grid-template-columns:1fr}}
-.gallery-item{
-  position:relative;overflow:hidden;border-radius:var(--radius);
-  aspect-ratio:4/3;background:var(--paper);
-}
 .gallery-item img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .5s ease;
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);background:var(--paper);
 }
-.gallery-item:hover img{transform:scale(1.06)}
 .gallery-item figcaption{
-  position:absolute;left:0;right:0;bottom:0;
-  padding:14px 16px 12px;
-  font-size:.8rem;font-weight:500;color:var(--linen);
-  background:linear-gradient(to top, rgba(13,42,71,.85), rgba(13,42,71,0));
-  transform:translateY(6px);opacity:0;
-  transition:transform .3s ease, opacity .3s ease;
+  padding:8px 2px 4px;font-size:.85rem;color:var(--navy-soft);
 }
-.gallery-item:hover figcaption{transform:translateY(0);opacity:1}
 
 /* commercial */
 .commercial{background:var(--navy);color:var(--paper)}
 .commercial .eyebrow{color:rgba(244,242,236,.7)}
-.commercial .eyebrow::before{background:var(--sun)}
 .commercial .section-head p{color:rgba(244,242,236,.75)}
 .comm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.comm-grid{grid-template-columns:1fr}}
@@ -393,10 +376,6 @@ section{padding:clamp(64px,8vw,110px) 0}
 }
 .comm-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--linen)}
 .comm-card p{font-size:.92rem;color:rgba(244,242,236,.75)}
-.comm-stat{
-  font-family:'Fraunces',serif;font-size:clamp(1.5rem,2.4vw,1.9rem);font-weight:500;color:var(--sun);
-  line-height:1.1;margin-bottom:12px;display:block;font-style:italic;
-}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
@@ -406,7 +385,7 @@ section{padding:clamp(64px,8vw,110px) 0}
 .step h3::before{
   content:counter(step,decimal-leading-zero);
   display:block;font-size:.78rem;font-weight:600;letter-spacing:.2em;
-  color:var(--blue);margin-bottom:10px;font-family:'Instrument Sans',sans-serif;
+  color:var(--blue);margin-bottom:10px;
 }
 .step p{font-size:.93rem;color:var(--navy-soft)}
 
@@ -419,7 +398,7 @@ section{padding:clamp(64px,8vw,110px) 0}
   padding:20px 0;font-weight:600;font-size:1.02rem;gap:16px;
 }
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+";font-family:'Fraunces',serif;font-size:1.4rem;color:var(--blue);flex:none}
+.faq-item summary::after{content:"+";font-size:1.4rem;color:var(--blue);flex:none}
 .faq-item[open] summary::after{content:"\2212"}
 .faq-item .a{padding:0 0 20px;color:var(--navy-soft);font-size:.95rem;max-width:60ch}
 
@@ -437,7 +416,7 @@ section{padding:clamp(64px,8vw,110px) 0}
 }
 .field label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.06em;margin-bottom:6px;color:var(--navy-soft)}
 .field input,.field textarea{
-  width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);
+  width:100%;padding:13px 15px;border-radius:3px;border:1px solid var(--line);
   background:var(--paper);font:inherit;color:var(--navy);
 }
 .field input:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
@@ -455,16 +434,14 @@ footer a:hover{text-decoration:underline}
 .footer-legal{flex-basis:100%;font-size:.78rem;opacity:.8}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1}
 @media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  .card,.btn,.motor-switch .knob{transition:none}
+  .btn,.motor-switch .knob{transition:none}
 }
 .wa-float{
   position:fixed;right:18px;bottom:18px;z-index:150;
   background:#25D366;color:#06301A;text-decoration:none;
-  font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;
+  font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:3px;
   box-shadow:0 8px 24px rgba(8,29,51,.25);
 }
 .wa-float:hover{background:#1EBE5A}
@@ -521,15 +498,15 @@ footer a:hover{text-decoration:underline}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Custom window coverings, Vancouver BC</span>
-      <h1>Exactly the light you want.<br><em>Nothing you don't.</em></h1>
-      <p class="lede">Custom roller, zebra, blackout and motorized shades, precision-measured in your home by the owner, who stays on your job from quote to install.</p>
+      <span class="eyebrow">Vancouver, BC</span>
+      <h1>Custom blinds and shades, measured and installed by the owner.</h1>
+      <p class="lede">Roller, zebra, blackout and motorized shades made to your exact windows. Installing in Vancouver homes and commercial buildings since 2020.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid" href="#quote">Book a free in-home quote</a>
         <a class="btn btn-ghost" href="tel:+16047214719">Call 604-721-4719</a>
       </div>
       <ul class="hero-points">
-        <li>Free in-home consultation, zero obligation</li>
+        <li>Free in-home measure and quote</li>
         <li>Every shade custom-built to your exact window</li>
         <li>Authorized Elite Window Fashions dealer</li>
         <li>From a single room to a full commercial building</li>
@@ -564,9 +541,8 @@ footer a:hover{text-decoration:underline}
 <section class="products" id="products">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">What we install</span>
-      <h2>Four ways to get the light exactly right</h2>
-      <p>These are working demos, not renderings. Drag each shade and flip the motor switch to see how each fabric actually handles the sun. At your windows, we run the same walkthrough with real fabric samples in your hand.</p>
+      <h2>What we install</h2>
+      <p>Drag each shade and flip the motor switch to see how the fabrics handle the sun. At your home we do the same with real samples at your own windows.</p>
     </div>
     <div class="grid-4">
 
@@ -583,7 +559,7 @@ footer a:hover{text-decoration:underline}
             </div>
           </div>
         </div>
-        <span class="try-note">Try it, drag the hem</span>
+        <span class="try-note">Drag the bottom bar to try it</span>
         <span class="tag">Everyday classic</span>
         <h3>Roller shades</h3>
         <p>Screen and light filtering fabrics soften the sun instead of blocking it. A 3% openness fabric keeps your view and cuts the glare.</p>
@@ -602,7 +578,7 @@ footer a:hover{text-decoration:underline}
             </div>
           </div>
         </div>
-        <span class="try-note">Try it, drag the hem</span>
+        <span class="try-note">Drag the bottom bar to try it</span>
         <span class="tag">Most requested</span>
         <h3>Zebra shades</h3>
         <p>Alternating sheer and solid bands give you privacy and daylight in one shade. The look most clients ask for by name.</p>
@@ -643,7 +619,7 @@ footer a:hover{text-decoration:underline}
           <span class="motor-led" id="motorLed"></span>
           <span class="motor-label" id="motorLabel">Tap to close</span>
         </div>
-        <span class="tag">High end feel</span>
+        <span class="tag">Remote, switch or schedule</span>
         <h3>Motorized shades</h3>
         <p>Remote, wall switch or scheduled. Ideal for tall windows, hard-to-reach openings and homes without cords near kids. Motors carry the manufacturer's 5-year warranty.</p>
       </div>
@@ -655,9 +631,8 @@ footer a:hover{text-decoration:underline}
 <section id="why">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Why homeowners choose us</span>
-      <h2>The right look, fit and function, without the runaround</h2>
-      <p>Most blind companies send a salesperson, then a measurer, then an installer, then a different crew to fix what the last one got wrong. With AMJ Blinds the owner measures, quotes and runs every install, so it's done right the first time.</p>
+      <h2>One person from quote to install</h2>
+      <p>Many blind companies send a salesperson, then a measurer, then an installer. At AMJ Blinds the owner measures, quotes and runs every install.</p>
     </div>
     <div class="why-grid">
       <div class="why-item reveal">
@@ -670,11 +645,11 @@ footer a:hover{text-decoration:underline}
       </div>
       <div class="why-item reveal">
         <h3>Measured to fit</h3>
-        <p>Every shade is made to your exact window, so it hangs straight, fits tight and looks built in rather than bought off a shelf.</p>
+        <p>Every shade is made to your exact window, so it hangs straight and sits tight to the frame.</p>
       </div>
       <div class="why-item reveal">
         <h3>Clean finish</h3>
-        <p>Brackets levelled, cords secured to child safety standards, packaging gone when we leave. The room looks better, not messier.</p>
+        <p>Brackets levelled, cords secured to child safety standards, and the packaging leaves with us.</p>
       </div>
     </div>
   </div>
@@ -683,9 +658,8 @@ footer a:hover{text-decoration:underline}
 <section class="gallery" id="gallery">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Recent installations</span>
-      <h2>Real homes, real buildings, real windows</h2>
-      <p>No renderings, no stock photos. These are recent jobs from Vancouver to Vancouver Island.</p>
+      <h2>Recent installs</h2>
+      <p>Homes and commercial jobs from Vancouver to Vancouver Island, photographed on site.</p>
     </div>
     <div class="gallery-grid reveal">
       <figure class="gallery-item"><img src="assets/gallery/zebra-living-room.jpg" alt="Zebra shades in a Vancouver living room" loading="lazy"><figcaption>Zebra shades, living room</figcaption></figure>
@@ -707,23 +681,19 @@ footer a:hover{text-decoration:underline}
 <section class="commercial" id="commercial">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Commercial and multi-unit</span>
       <h2>We also shade entire buildings</h2>
-      <p>Offices, developments and multi-unit residential across BC. Engineered and commissioned, not just supplied. If it has windows, we can motorize and automate it.</p>
+      <p>Offices, hospitals, schools and multi-unit residential across BC. We supply, install and commission motorized shading for general contractors and building owners.</p>
     </div>
     <div class="comm-grid">
       <div class="comm-card reveal">
-        <span class="comm-stat">Every system</span>
         <h3>Somfy, Lutron and more</h3>
         <p>Wired, battery and networked motorization across every major platform: Somfy SDN and RS485, animeo building control, Zigbee and smart home integration. Scenes, schedules and protocol-level commissioning, configured to spec before we call it done.</p>
       </div>
       <div class="comm-card reveal">
-        <span class="comm-stat">Any scale</span>
         <h3>One boardroom to whole towers</h3>
         <p>Recent work includes more than ninety networked motorized shades commissioned on a single commercial site.</p>
       </div>
       <div class="comm-card reveal">
-        <span class="comm-stat">One crew</span>
         <h3>Measure, supply, install</h3>
         <p>One point of contact from site measure to final commissioning, with systems programmed and documented so facilities teams can actually run them.</p>
       </div>
@@ -734,9 +704,7 @@ footer a:hover{text-decoration:underline}
 <section id="process">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From first message to finished install</h2>
-      <p>No sales pitch and no pressure, just the steps it actually takes to get your windows done right.</p>
+      <h2>How it works</h2>
     </div>
     <div class="steps">
       <div class="step reveal">
@@ -749,7 +717,7 @@ footer a:hover{text-decoration:underline}
       </div>
       <div class="step reveal">
         <h3>Custom install</h3>
-        <p>Your shades are built to size and installed clean, with brackets levelled, cords secured and every scrap of packaging gone when we leave.</p>
+        <p>Your shades are built to size, then installed with brackets levelled and cords secured.</p>
       </div>
     </div>
   </div>
@@ -758,7 +726,6 @@ footer a:hover{text-decoration:underline}
 <section class="faq">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Common questions</span>
       <h2>Before you book</h2>
     </div>
     <div class="faq-list reveal">
@@ -789,7 +756,6 @@ footer a:hover{text-decoration:underline}
 <section class="quote" id="quote">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Free quote</span>
       <h2>Tell us about your windows</h2>
       <p>Whether you already know exactly what you want or need help deciding, it starts with a quick message, and most people hear back from us the same day.</p>
       <div class="contact-lines">
