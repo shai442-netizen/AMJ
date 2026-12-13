@@ -376,6 +376,20 @@ section{padding:clamp(64px,8vw,110px) 0}
 }
 .comm-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--linen)}
 .comm-card p{font-size:.92rem;color:rgba(244,242,236,.75)}
+.comm-projects{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,56px);
+  margin-top:clamp(40px,5vw,64px);padding-top:32px;border-top:1px solid rgba(244,242,236,.18);
+}
+@media(max-width:900px){.comm-projects{grid-template-columns:1fr}}
+.comm-projects h3{font-size:1.15rem;margin-bottom:14px;color:var(--linen)}
+.proj-list{list-style:none;columns:2;column-gap:32px}
+@media(max-width:540px){.proj-list{columns:1}}
+.proj-list li{
+  break-inside:avoid;display:flex;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid rgba(244,242,236,.14);font-size:.92rem;color:var(--linen);
+}
+.proj-list li span+span{color:rgba(244,242,236,.6);text-align:right}
+.builders{font-size:1.05rem;line-height:1.7;color:var(--linen)}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
@@ -696,6 +710,30 @@ footer a:hover{text-decoration:underline}
       <div class="comm-card reveal">
         <h3>Measure, supply, install</h3>
         <p>One point of contact from site measure to final commissioning, with systems programmed and documented so facilities teams can actually run them.</p>
+      </div>
+    </div>
+    <div class="comm-projects">
+      <div>
+        <h3>Selected projects</h3>
+        <ul class="proj-list">
+          <li><span>Royal BC Museum</span><span>Victoria</span></li>
+          <li><span>Royal Columbian Hospital</span><span>New Westminster</span></li>
+          <li><span>Burnaby Hospital</span><span>Burnaby</span></li>
+          <li><span>BCIT</span></li>
+          <li><span>SFU</span></li>
+          <li><span>TransLink OCC2</span></li>
+          <li><span>South Yards</span><span>Burnaby</span></li>
+          <li><span>Stride Elementary</span><span>Burnaby</span></li>
+          <li><span>St. Paul Academy</span></li>
+          <li><span>Leon Towers</span><span>Kelowna</span></li>
+          <li><span>Redbridge</span><span>Squamish</span></li>
+          <li><span>Edgewater Retirement Residence</span><span>Nanaimo</span></li>
+          <li><span>Salvation Army Church</span><span>Courtenay</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Builders we've worked with</h3>
+        <p class="builders">EllisDon, Ledcor, SBW, Concord Pacific, Ventana and Anthem</p>
       </div>
     </div>
   </div>
